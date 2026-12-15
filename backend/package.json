@@ -11,17 +11,17 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1190.0",
     "@eslint/eslintrc": "^3.1.0",
-    "aws-sdk": "^2.1692.0",
-    "bcrypt": "^5.1.1",
+    "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "eslint-config-airbnb": "^19.0.4",
-    "express": "^4.21.1",
-    "express-session": "^1.18.1",
-    "multer": "^1.4.5-lts.1",
-    "multer-s3": "^2.10.0",
-    "mysql2": "^3.11.4",
+    "express": "^4.22.3",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "multer-s3": "^3.0.1",
+    "mysql2": "^3.26.7",
     "xss-clean": "^0.1.4"
   },
   "devDependencies": {
@@ -36,5 +36,8 @@
     "eslint-plugin-react-hooks": "^4.6.2",
     "globals": "^15.11.0",
     "prettier": "^3.3.3"
+  },
+  "overrides": {
+    "glob": "^14.0.6"
   }
 }

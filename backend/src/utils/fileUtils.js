@@ -1,6 +1,7 @@
 import multer from 'multer';
 import multerS3 from 'multer-s3';
 import path from 'path';
+import { DeleteObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
 import { s3, BUCKET_NAME, CLOUDFRONT_DOMAIN } from '../config/s3config.js';
 
 // AWS 설정 로그
@@ -52,10 +53,10 @@ export const deleteFile = async (filename, isProfile = false) => {
     const subDir = isProfile ? 'profiles' : 'posts';
     const key = `uploads/${subDir}/${filename}`;
     try {
-        await s3.deleteObject({
+        await s3.send(new DeleteObjectCommand({
             Bucket: BUCKET_NAME,
             Key: key
-        }).promise();
+        }));
     } catch (error) {
         console.error('파일 삭제 실패:', error);
         throw error;
@@ -73,13 +74,13 @@ export const saveBase64Image = async (base64Data, email, isProfile = false) => {
     const filename = `${email}-${Date.now()}.png`;
     const key = `uploads/${subDir}/${filename}`;
     try {
-        await s3.putObject({
+        await s3.send(new PutObjectCommand({
             Bucket: BUCKET_NAME,
             Key: key,
             Body: buffer,
             ContentType: 'image/png',
             ACL: 'public-read'
-        }).promise();
+        }));
         return filename;
     } catch (error) {
         console.error('이미지 업로드 실패:', error);
